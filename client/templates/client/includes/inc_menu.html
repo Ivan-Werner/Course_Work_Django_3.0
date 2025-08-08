@@ -1,0 +1,36 @@
+{% load static %}
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top border-bottom">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="{% url 'mailing:home' %}">
+            <i class="bi bi-envelope-paper-heart"></i>
+            Mailing Service
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="{% url 'client:client_list' %}">Клиенты</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'mailing:mailing_list' %}">Рассылки</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'communication:communication_list' %}">Шаблоны</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'mailing:mailing_attempts' %}">Попытки</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'mailing:user_statistics' %}">Статистика</a></li>
+                {% if user.role == 'manager' or user.is_superuser %}
+                    <li class="nav-item"><a class="nav-link" href="{% url 'users:user_list' %}">Пользователи</a></li>
+                {% endif %}
+            </ul>
+            <div class="d-flex align-items-center gap-3">
+                {% if user.is_authenticated %}
+                    <span class="navbar-text small text-muted d-none d-md-inline">{{ user.email }}</span>
+                    <a class="btn btn-outline-secondary btn-sm" href="{% url 'users:logout' %}"><span class="text-body">Выход</span></a>
+                {% else %}
+                    <a class="btn btn-outline-secondary btn-sm" href="{% url 'users:login' %}"><span class="text-body">Вход</span></a>
+                    <a class="btn btn-primary btn-sm text-white" href="{% url 'users:register' %}">Регистрация</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="progress progress-thin">
+        <div class="progress-bar" id="scrollProgress"></div>
+    </div>
+</nav>

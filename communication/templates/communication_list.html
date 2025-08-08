@@ -1,0 +1,49 @@
+{% extends 'client/base.html' %}
+{% load static %}
+{% block title %} Список сообщений {% endblock %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mt-3 mb-3">
+  <h1 class="h3 m-0">Шаблоны сообщений</h1>
+  <a class="btn btn-primary" href="{% url 'communication:communication_create' %}"><i class="bi bi-plus-lg"></i> Новый шаблон</a>
+</div>
+{% if user.is_authenticated %}
+{% if object_list %}
+<div class="card">
+<div class="card-body p-0">
+<table class="table mb-0">
+    <thead>
+        <tr>
+            <th>Тема</th>
+            <th>Сообщение</th>
+            <th>Последнее изменение</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for communication in object_list %}
+        <tr>
+            <td>
+                {{ communication.topic }}
+            </td>
+            <td>
+                {{ communication.links }}
+            </td>
+            <td>
+                <small>Последнее изменение: {{ communication.updated_at|timesince }} назад</small>
+                <a class="text-primary" href="{% url 'communication:communication_detail' communication.id %}" style="cursor: pointer;">Подробнее</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+</div>
+{% else %}
+    <p class="text-center">К сожалению, список сообщений пуст.</p>
+{% endif %}
+
+
+{% else %}
+    <p>Пожалуйста, <a href="{% url 'users:login' %}">войдите</a>, чтобы увидеть список своих сообщений.</p>
+{% endif %}
+{% endblock %}

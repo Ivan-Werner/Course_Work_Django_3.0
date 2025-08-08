@@ -1,0 +1,146 @@
+{% extends 'client/base.html' %}
+{% block title %} Главная {% endblock %}
+{% block content %}
+<div class="container mt-4 section-appear">
+    <h1 class="text-center mb-4">Сервис управления рассылками</h1>
+    
+    {% if user.is_authenticated %}
+    
+    <!-- Основная статистика -->
+    <div class="row mb-4 section-appear">
+        <div class="col-md-4">
+            <div class="card bg-primary text-white">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Всего рассылок</h5>
+                    <h3>{{ total_mailings }}</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-success text-white">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Активные рассылки</h5>
+                    <h3>{{ active_mailings }}</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-info text-white">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Уникальных получателей</h5>
+                    <h3>{{ unique_recipients }}</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+        <!-- Персональная статистика -->
+        <div class="row mb-4 section-appear">
+            <div class="col-12">
+                <h3 class="text-center mb-3">Моя статистика</h3>
+            </div>
+        </div>
+        <div class="row mb-4 section-appear">
+            <div class="col-md-2">
+                <div class="card bg-primary text-white">
+                    <div class="card-body text-center">
+                        <h6 class="card-title">Мои рассылки</h6>
+                        <h4>{{ user_total_mailings }}</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="card bg-success text-white">
+                    <div class="card-body text-center">
+                        <h6 class="card-title">Мои клиенты</h6>
+                        <h4>{{ user_total_clients }}</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="card bg-info text-white">
+                    <div class="card-body text-center">
+                        <h6 class="card-title">Мои шаблоны</h6>
+                        <h4>{{ user_total_communications }}</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="card bg-success text-white">
+                    <div class="card-body text-center">
+                        <h6 class="card-title">Успешные</h6>
+                        <h4>{{ user_successful_attempts }}</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="card bg-danger text-white">
+                    <div class="card-body text-center">
+                        <h6 class="card-title">Неуспешные</h6>
+                        <h4>{{ user_failed_attempts }}</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="card bg-warning text-dark">
+                    <div class="card-body text-center">
+                        <h6 class="card-title">Всего попыток</h6>
+                        <h4>{{ user_total_attempts }}</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Общая статистика попыток рассылок -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h3 class="text-center mb-3">Общая статистика системы</h3>
+            </div>
+        </div>
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="card bg-success text-white">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Успешные попытки</h5>
+                        <h3>{{ successful_attempts }}</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-danger text-white">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Неуспешные попытки</h5>
+                        <h3>{{ failed_attempts }}</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-warning text-dark">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Всего попыток</h5>
+                        <h3>{{ total_attempts }}</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Быстрые действия -->
+        <div class="row section-appear">
+            <div class="col-12">
+                <h3 class="text-center mb-3">Быстрые действия</h3>
+                <div class="d-flex justify-content-center gap-2">
+                    <a href="{% url 'mailing:mailing_create' %}" class="btn btn-primary">Создать рассылку</a>
+                    <a href="{% url 'client:client_create' %}" class="btn btn-success">Добавить клиента</a>
+                    <a href="{% url 'communication:communication_create' %}" class="btn btn-info">Создать шаблон</a>
+                    <a href="{% url 'mailing:mailing_attempts' %}" class="btn btn-warning">Попытки рассылок</a>
+                    <a href="{% url 'mailing:user_statistics' %}" class="btn btn-secondary">Моя статистика</a>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="text-center">
+            <p class="lead">Пожалуйста, <a href="{% url 'users:login' %}">войдите</a>, чтобы увидеть полную статистику и управлять рассылками.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

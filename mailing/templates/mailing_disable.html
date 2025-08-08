@@ -1,0 +1,43 @@
+{% extends 'client/base.html' %}
+{% load static %}
+{% block title %} Отключение рассылки {% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header text-center">
+                    <h4>Отключение рассылки</h4>
+                </div>
+                <div class="card-body">
+                    <h5>Рассылка: {{ object.communication.topic }}</h5>
+                    <p><strong>Владелец:</strong> {{ object.owner.email }}</p>
+                    <p><strong>Текущий статус:</strong> 
+                        <span class="badge bg-{% if object.status == 'Запущена' %}success{% elif object.status == 'Создана' %}primary{% else %}secondary{% endif %}">
+                            {{ object.status }}
+                        </span>
+                    </p>
+                    <p><strong>Количество получателей:</strong> {{ object.client.count }}</p>
+                    <p><strong>Создана:</strong> {{ object.created_at|date:"d.m.Y H:i" }}</p>
+                    
+                    <div class="alert alert-warning">
+                        <strong>Внимание!</strong> Вы собираетесь отключить эту рассылку. 
+                        После отключения рассылка перестанет быть активной и не сможет быть отправлена.
+                    </div>
+                    
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-danger">
+                                Отключить рассылку
+                            </button>
+                            <a href="{% url 'mailing:mailing_list' %}" class="btn btn-secondary">Отмена</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

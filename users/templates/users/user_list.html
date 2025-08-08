@@ -1,0 +1,60 @@
+{% extends 'client/base.html' %}
+{% load static %}
+{% block title %} Список пользователей {% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h1 class="text-center mb-4">Список пользователей</h1>
+    
+    {% if users %}
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Email</th>
+                    <th>Роль</th>
+                    <th>Статус</th>
+                    <th>Дата регистрации</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.email }}</td>
+                    <td>
+                        <span class="badge bg-{% if user.role == 'manager' %}danger{% else %}primary{% endif %}">
+                            {{ user.get_role_display }}
+                        </span>
+                    </td>
+                    <td>
+                        {% if user.is_blocked %}
+                            <span class="badge bg-danger">Заблокирован</span>
+                        {% else %}
+                            <span class="badge bg-success">Активен</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ user.date_joined|date:"d.m.Y H:i" }}</td>
+                    <td>
+                        {% if user != request.user %}
+                            <a href="{% url 'users:user_block' user.pk %}" 
+                               class="btn btn-sm {% if user.is_blocked %}btn-success{% else %}btn-warning{% endif %}">
+                                {% if user.is_blocked %}
+                                    Разблокировать
+                                {% else %}
+                                    Заблокировать
+                                {% endif %}
+                            </a>
+                        {% else %}
+                            <span class="text-muted">Текущий пользователь</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <p class="text-center">Пользователей не найдено.</p>
+    {% endif %}
+</div>
+{% endblock %} 

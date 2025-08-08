@@ -1,0 +1,42 @@
+{% extends 'client/base.html' %}
+{% block title %}Профиль клиента | {{ object.name }}{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-8 col-xl-7">
+      <div class="card">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h5 class="m-0">Профиль клиента</h5>
+            <div class="d-flex gap-2">
+              <a class="btn btn-outline-primary btn-sm" href="{% url 'client:client_update' object.pk %}"><i class="bi bi-pencil"></i> Редактировать</a>
+              <a class="btn btn-outline-danger btn-sm" href="{% url 'client:client_delete' object.pk %}"><i class="bi bi-trash"></i> Удалить</a>
+            </div>
+          </div>
+          <div class="row g-3">
+            <div class="col-12">
+              <h4 class="mb-0">{{ object.name }}</h4>
+            </div>
+            <div class="col-md-6">
+              <div class="small text-muted">E-mail</div>
+              <a href="mailto:{{ object.email }}">{{ object.email }}</a>
+            </div>
+            <div class="col-md-6">
+              <div class="small text-muted">Комментарий</div>
+              <div>{{ object.comment|default:"—" }}</div>
+            </div>
+            <div class="col-md-6">
+              <div class="small text-muted">Изменён</div>
+              <div>{{ object.updated_at|date:"d.m.Y H:i" }}</div>
+            </div>
+            <div class="col-md-6">
+              <div class="small text-muted">Добавлен</div>
+              <div>{{ object.created_at|date:"d.m.Y H:i" }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

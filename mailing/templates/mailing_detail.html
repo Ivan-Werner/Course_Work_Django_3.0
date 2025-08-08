@@ -1,0 +1,51 @@
+{% extends 'client/base.html' %}
+{% block title %}Информация о рассылке | {{ object.communication.topic }}{% endblock %}
+{% block content %}
+
+<h1 class="text-center">Рассылка: {{ object.communication.topic }}</h1>
+<p class="mt-3">Статус: {{ object.status }}</p>
+<p>Время первой отправки: {{ object.first_send_time }}</p>
+<p>Время завершения: {{ object.end_time }}</p>
+
+<!-- Статистика попыток -->
+<h3 class="mt-4">Попытки отправки</h3>
+{% if object.attempts.all %}
+    <div class="table-responsive">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Дата и время</th>
+                    <th>Статус</th>
+                    <th>Ответ сервера</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for attempt in object.attempts.all %}
+                <tr>
+                    <td>{{ attempt.timestamp|date:"d.m.Y H:i:s" }}</td>
+                    <td>
+                        {% if attempt.status == "Успешно" %}
+                            <span class="badge bg-success">{{ attempt.status }}</span>
+                        {% else %}
+                            <span class="badge bg-danger">{{ attempt.status }}</span>
+                        {% endif %}
+                    </td>
+                    <td><small>{{ attempt.server_response }}</small></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <p>Попыток отправки пока нет.</p>
+{% endif %}
+
+<div class="mt-4">
+    <a class="btn btn-outline-primary" href="{% url 'mailing:mailing_update' object.pk %}" role="button">Редактировать</a>
+    <a class="btn btn-outline-danger" href="{% url 'mailing:mailing_delete' object.pk %}" role="button">Удалить</a>
+</div>
+
+<p>Последнее изменение: {{ object.updated_at }}</p>
+<p>Добавлено: {{ object.created_at }}</p>
+
+{% endblock %}

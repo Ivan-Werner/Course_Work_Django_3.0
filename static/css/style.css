@@ -1,0 +1,42 @@
+:root { --brand: #0d6efd; --brand-2: #6ea8fe; --bg: #f8fafc; --text: #1f2937; }
+html, body { height: 100%; }
+body { font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); }
+
+.navbar { backdrop-filter: saturate(120%) blur(6px); }
+.navbar .nav-link { transition: color .2s ease, transform .2s ease; }
+.navbar .nav-link:hover { color: var(--brand-2); transform: translateY(-1px); }
+.navbar-brand { font-weight: 700; letter-spacing: .2px; }
+
+.progress-thin { height: 3px; background: rgba(0,0,0,.06); margin: 0; }
+#scrollProgress { width: 0; height: 3px; background: linear-gradient(90deg, var(--brand), var(--brand-2)); transition: width .1s linear; }
+
+.card { border: 1px solid rgba(0,0,0,.06); border-radius: 14px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,.08); transform: translateZ(0); background: #fff; }
+.card .card-body { padding: 18px 18px; color: var(--text); }
+.card:hover { transform: translateY(-2px); transition: transform .2s ease; }
+
+.btn { border-radius: 12px; }
+.btn-primary { box-shadow: 0 8px 24px rgba(13,110,253,.35); }
+.btn-primary:hover { transform: translateY(-1px); }
+
+.alert { border: 1px solid rgba(0,0,0,.06); border-radius: 12px; background: #fff; color: var(--text); }
+.auto-dismiss { animation: fadeOut 4s ease 1 forwards; animation-delay: 2.5s; }
+@keyframes fadeOut { 0%{opacity:1; transform:translateY(0)} 90%{opacity:.02; transform:translateY(-8px)} 100%{opacity:0; height:0; margin:0; padding:0; }
+}
+
+.page a:not(.btn) { color: #0d6efd; }
+.page a:not(.btn):hover { color: #0b5ed7; }
+
+.btn-primary, .btn-success, .btn-danger, .btn-info, .btn-dark { color: #fff; }
+.btn-primary:hover, .btn-success:hover, .btn-danger:hover, .btn-info:hover, .btn-dark:hover { color: #fff; }
+
+.btn-outline-secondary:hover, .btn-outline-primary:hover, .btn-outline-danger:hover, .btn-outline-success:hover {
+  color: #fff;
+}
+
+.section-appear { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; }
+.section-appear.appear { opacity: 1; transform: translateY(0); }
+
+.table { --bs-table-bg: #fff; color: var(--text); }
+.table thead { background: rgba(0,0,0,.03); }
+.table tbody tr { transition: background-color .2s ease; }
+.table tbody tr:hover { background: rgba(0,0,0,.02); }
