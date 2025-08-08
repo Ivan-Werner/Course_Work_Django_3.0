@@ -64,25 +64,25 @@ def invalidate_cache_pattern(pattern):
 
 
 def cache_user_data(user_id, data, timeout=300):
-    """Кеширование данных пользователя"""
+    """Кеширование данных пользователя."""
     cache_key = f"user_data:{user_id}"
     cache.set(cache_key, data, timeout=timeout)
 
 
 def get_cached_user_data(user_id):
-    """Получение кешированных данных пользователя"""
+    """Получение кешированных данных пользователя."""
     cache_key = f"user_data:{user_id}"
     return cache.get(cache_key)
 
 
 def cache_statistics(stats_data, timeout=600):
-    """Кеширование статистики"""
+    """Кеширование статистики."""
     cache_key = "statistics:global"
     cache.set(cache_key, stats_data, timeout=timeout)
 
 
 def get_cached_statistics():
-    """Получение кешированной статистики"""
+    """Получение кешированной статистики."""
     cache_key = "statistics:global"
     return cache.get(cache_key)
 
